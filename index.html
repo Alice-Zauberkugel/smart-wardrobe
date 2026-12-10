@@ -1,3 +1,5 @@
+
+
 <!DOCTYPE html>
 
 <html lang="de">
@@ -6,7 +8,11 @@
 
 <meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<meta name="theme-color" content="#394435">
 
 <title>Smart Wardrobe</title>
 
@@ -14,25 +20,25 @@
 
 *{box-sizing:border-box}
 
-body{margin:0;background:#f7f5ef;color:#30372e;font-family:Arial,sans-serif}
+body{margin:0;background:#f7f5ef;color:#30352e;font-family:Arial,sans-serif}
 
-header{text-align:center;padding:35px 15px}
+header{text-align:center;padding:35px 15px 20px}
 
 h1,h2,h3{font-family:Georgia,serif;font-weight:normal}
 
-h1{font-size:34px}
+h1{font-size:34px;margin:12px 0}
 
 small{letter-spacing:2px;color:#777}
 
-main{padding:18px;max-width:650px;margin:auto;padding-bottom:110px}
+main{padding:18px;max-width:650px;margin:auto;padding-bottom:120px}
 
-.card{background:white;border:1px solid #dedbd2;border-radius:12px;padding:20px;margin-bottom:15px}
+.card{background:white;border:1px solid #dedbd2;border-radius:12px;padding:18px;margin-bottom:16px}
 
-input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:6px;font-size:16px}
+input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:6px;font-size:16px;background:white}
 
-button{background:#394435;color:white;border:0;border-radius:7px;padding:13px;margin:5px 0;cursor:pointer}
+button{background:#394435;color:white;border:0;border-radius:7px;padding:13px;margin:5px 0;cursor:pointer;font-size:14px}
 
-nav{position:fixed;bottom:0;background:white;width:100%;display:flex;padding:10px 0 25px;border-top:1px solid #ddd}
+nav{position:fixed;bottom:0;background:white;width:100%;display:flex;padding:10px 0 25px;border-top:1px solid #ddd;z-index:10}
 
 nav button{flex:1;background:white;color:#394435;font-size:11px;padding:8px 2px}
 
@@ -40,4 +46,876 @@ nav button{flex:1;background:white;color:#394435;font-size:11px;padding:8px 2px}
 
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 
-.item{background:white;border-radius:10px;p
+.item{background:white;border-radius:10px;padding:10px;border:1px solid #dedbd2;overflow:hidden}
+
+.item img{width:100%;height:160px;object-fit:contain;background:#f7f5ef;border-radius:6px}
+
+.item h3{margin:10px 0}
+
+.muted{color:#777;font-size:13px;line-height:1.6}
+
+.secondary{background:#e8e5dc;color:#394435}
+
+.danger{background:#eee5df;color:#874e42}
+
+.full{width:100%}
+
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+.stat{text-align:center;background:white;border-radius:10px;padding:18px;border:1px solid #dedbd2}
+
+.number{font-family:Georgia,serif;font-size:28px;display:block;margin-bottom:8px}
+
+.placeholder{background:#eae7df;height:130px;display:flex;align-items:center;justify-content:center;border-radius:6px;color:#777}
+
+label{font-size:13px;color:#555}
+
+hr{border:0;border-top:1px solid #dedbd2;margin:20px 0}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<small>THE ART OF DRESSING WELL</small>
+
+<h1>Smart Wardrobe</h1>
+
+<p class="muted">Curated. Timeless. Effortless.</p>
+
+</header>
+
+<main>
+
+<section id="home">
+
+<h2>My Style Dashboard</h2>
+
+<div class="stats">
+
+<div class="stat"><span class="number" id="count">0</span>Kleidungsstücke</div>
+
+<div class="stat"><span class="number" id="value">0 €</span>Garderobenwert</div>
+
+<div class="stat"><span class="number" id="lookCount">0</span>Saved Looks</div>
+
+<div class="stat"><span class="number" id="average">0 €</span>Cost per Wear</div>
+
+</div>
+
+<div class="card" style="margin-top:20px">
+
+<h2>Today's Inspiration</h2>
+
+<p>Eleganz beginnt mit dem, was du bereits besitzt.</p>
+
+<button class="full" onclick="show('outfits');generateLook()">Outfit entdecken</button>
+
+</div>
+
+<div class="card">
+
+<h2>Build your signature style</h2>
+
+<p class="muted">Investiere in zeitlose Lieblingsstücke, kombiniere bewusst und entdecke das Potenzial deiner Garderobe.</p>
+
+<button class="full secondary" onclick="show('wardrobe')">My Wardrobe öffnen</button>
+
+</div>
+
+</section>
+
+<section id="wardrobe" class="hidden">
+
+<h2>My Wardrobe</h2>
+
+<div class="card">
+
+<h3>Neues Kleidungsstück</h3>
+
+<label>Bezeichnung</label>
+
+<input id="name" placeholder="z. B. Kaschmirpullover">
+
+<label>Marke</label>
+
+<input id="brand" placeholder="Marke">
+
+<label>Kategorie</label>
+
+<select id="category">
+
+<option>Oberteil</option>
+
+<option>Hose</option>
+
+<option>Rock</option>
+
+<option>Kleid</option>
+
+<option>Blazer</option>
+
+<option>Mantel</option>
+
+<option>Schuhe</option>
+
+<option>Tasche</option>
+
+<option>Accessoire</option>
+
+</select>
+
+<label>Farbe</label>
+
+<input id="color" placeholder="z. B. Creme">
+
+<label>Kaufpreis in Euro</label>
+
+<input id="price" type="number" min="0" placeholder="0">
+
+<label>Bisherige Tragevorgänge</label>
+
+<input id="wears" type="number" min="0" value="0">
+
+<label>Foto hinzufügen</label>
+
+<input id="photo" type="file" accept="image/*">
+
+<button class="full" onclick="addItem()">Kleidungsstück speichern</button>
+
+</div>
+
+<input id="search" placeholder="Garderobe durchsuchen" oninput="renderWardrobe()">
+
+<div id="wardrobeList" class="grid"></div>
+
+</section>
+
+<section id="outfits" class="hidden">
+
+<h2>Outfit Inspiration</h2>
+
+<div class="card">
+
+<label>Anlass</label>
+
+<select id="occasion">
+
+<option>Everyday Elegance</option>
+
+<option>Business Chic</option>
+
+<option>Date Night</option>
+
+<option>Weekend Casual</option>
+
+<option>Evening Elegance</option>
+
+</select>
+
+<button class="full" onclick="generateLook()">Neues Outfit erstellen</button>
+
+</div>
+
+<div id="currentLook"></div>
+
+<div id="lookActions" class="hidden">
+
+<div class="grid">
+
+<button class="secondary" onclick="generateLook()">Pass</button>
+
+<button onclick="saveLook()">Save Look ♡</button>
+
+</div>
+
+<button class="full secondary" onclick="wearLook()">Heute getragen</button>
+
+<p class="muted">Wische auf dem Outfit nach links für einen neuen Look oder nach rechts zum Speichern.</p>
+
+</div>
+
+</section>
+
+<section id="saved" class="hidden">
+
+<h2>Saved Looks</h2>
+
+<div id="savedList"></div>
+
+</section>
+
+<section id="shopping" class="hidden">
+
+<h2>Mindful Shopping</h2>
+
+<div class="card">
+
+<h3>Investment Wishlist</h3>
+
+<input id="wishName" placeholder="Gewünschtes Kleidungsstück">
+
+<input id="wishBrand" placeholder="Marke">
+
+<input id="wishPrice" type="number" min="0" placeholder="Kaufpreis in Euro">
+
+<input id="wishWears" type="number" min="1" placeholder="Erwartete Tragevorgänge">
+
+<input id="wishTarget" type="number" min="0.01" step="0.01" value="5" placeholder="Zielkosten pro Tragen">
+
+<label>Passt zu mindestens drei vorhandenen Outfits?</label>
+
+<select id="versatile">
+
+<option value="yes">Ja</option>
+
+<option value="no">Nein</option>
+
+</select>
+
+<button class="full" onclick="addWish()">Investment analysieren</button>
+
+</div>
+
+<div id="wishList"></div>
+
+</section>
+
+<section id="analytics" class="hidden">
+
+<h2>Wardrobe Analytics</h2>
+
+<div class="card">
+
+<h3>Cost per Wear</h3>
+
+<p class="muted">Kaufpreis geteilt durch die Anzahl der Tragevorgänge.</p>
+
+<label>Dein Ziel pro Tragevorgang in Euro</label>
+
+<input id="target" type="number" min="0.01" step="0.01" value="5" oninput="renderAnalytics()">
+
+</div>
+
+<div id="analyticsList"></div>
+
+<div class="card">
+
+<h3>Datensicherung</h3>
+
+<p class="muted">Deine Garderobe wird lokal auf diesem Gerät gespeichert. Sichere regelmäßig deine Daten.</p>
+
+<button class="full" onclick="exportData()">Backup exportieren</button>
+
+<label>Backup wiederherstellen</label>
+
+<input type="file" accept=".json,application/json" onchange="importData(event)">
+
+</div>
+
+</section>
+
+</main>
+
+<nav>
+
+<button onclick="show('home')">Home</button>
+
+<button onclick="show('wardrobe')">Wardrobe</button>
+
+<button onclick="show('outfits')">Outfits</button>
+
+<button onclick="show('saved')">Saved</button>
+
+<button onclick="show('shopping')">Shopping</button>
+
+<button onclick="show('analytics')">Analytics</button>
+
+</nav>
+
+<script>
+
+const $=id=>document.getElementById(id);
+
+function load(key){
+
+try{return JSON.parse(localStorage.getItem(key))||[]}
+
+catch(e){return []}
+
+}
+
+let wardrobe=load('sw_wardrobe');
+
+let looks=load('sw_looks');
+
+let wishes=load('sw_wishes');
+
+let current=[];
+
+function persist(){
+
+try{
+
+localStorage.setItem('sw_wardrobe',JSON.stringify(wardrobe));
+
+localStorage.setItem('sw_looks',JSON.stringify(looks));
+
+localStorage.setItem('sw_wishes',JSON.stringify(wishes));
+
+return true;
+
+}catch(e){
+
+alert('Der lokale Speicher ist voll oder nicht verfügbar. Bitte sichere deine Daten und verwende kleinere Fotos.');
+
+return false;
+
+}
+
+}
+
+function esc(value){
+
+return String(value??'').replace(/[&<>"']/g,c=>({
+
+'&':'&amp;',
+
+'<':'&lt;',
+
+'>':'&gt;',
+
+'"':'&quot;',
+
+"'":'&#39;'
+
+}[c]));
+
+}
+
+function euro(n){
+
+return Number(n||0).toLocaleString('de-DE',{style:'currency',currency:'EUR'});
+
+}
+
+function uid(){
+
+return Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+
+}
+
+function show(page){
+
+document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+
+$(page).classList.remove('hidden');
+
+window.scrollTo(0,0);
+
+refresh();
+
+}
+
+function resizePhoto(file){
+
+return new Promise((resolve,reject)=>{
+
+if(!file){resolve('');return}
+
+const reader=new FileReader();
+
+reader.onerror=reject;
+
+reader.onload=()=>{
+
+const img=new Image();
+
+img.onerror=reject;
+
+img.onload=()=>{
+
+const canvas=document.createElement('canvas');
+
+const scale=Math.min(1,600/Math.max(img.width,img.height));
+
+canvas.width=Math.max(1,Math.round(img.width*scale));
+
+canvas.height=Math.max(1,Math.round(img.height*scale));
+
+canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+
+resolve(canvas.toDataURL('image/jpeg',0.7));
+
+};
+
+img.src=reader.result;
+
+};
+
+reader.readAsDataURL(file);
+
+});
+
+}
+
+async function addItem(){
+
+const name=$('name').value.trim();
+
+if(!name){alert('Bitte eine Bezeichnung eingeben.');return}
+
+try{
+
+const photo=await resizePhoto($('photo').files[0]);
+
+const item={
+
+id:uid(),
+
+name:name,
+
+brand:$('brand').value,
+
+category:$('category').value,
+
+color:$('color').value,
+
+price:Math.max(0,Number($('price').value)||0),
+
+wears:Math.max(0,Math.floor(Number($('wears').value)||0)),
+
+photo:photo
+
+};
+
+wardrobe.push(item);
+
+if(!persist()){wardrobe.pop();return}
+
+['name','brand','color','price','photo'].forEach(id=>$(id).value='');
+
+$('wears').value=0;
+
+refresh();
+
+alert('Kleidungsstück gespeichert.');
+
+}catch(e){alert('Das Foto konnte nicht verarbeitet werden. Bitte versuche ein anderes Bild.')}
+
+}
+
+function itemCard(item,actions=false){
+
+const photo=/^data:image\/(jpeg|png|webp);base64,/.test(item.photo||'')
+
+?'<img src="'+esc(item.photo)+'" alt="Kleidungsstück">'
+
+:'<div class="placeholder">'+esc(item.category)+'</div>';
+
+return '<div class="item">'+photo+
+
+'<h3>'+esc(item.name)+'</h3>'+
+
+'<p class="muted">'+esc(item.brand)+'<br>'+esc(item.color)+'</p>'+
+
+'<p>'+euro(item.price)+'</p>'+
+
+'<p class="muted">'+item.wears+' × getragen<br>CPW: '+(item.wears?euro(item.price/item.wears):'Noch offen')+'</p>'+
+
+(actions?'<button class="full" onclick="wearItem(\''+esc(item.id)+'\')">+ Getragen</button>'+
+
+'<button class="full danger" onclick="deleteItem(\''+esc(item.id)+'\')">Entfernen</button>':'')+
+
+'</div>';
+
+}
+
+function renderWardrobe(){
+
+const q=$('search').value.toLowerCase();
+
+const filtered=wardrobe.filter(i=>[i.name,i.brand,i.category,i.color].join(' ').toLowerCase().includes(q));
+
+$('wardrobeList').innerHTML=filtered.length?filtered.map(i=>itemCard(i,true)).join(''):'<p class="muted">Keine Kleidungsstücke gefunden.</p>';
+
+}
+
+function wearItem(id){
+
+const item=wardrobe.find(i=>i.id===id);
+
+if(item){item.wears++;persist();refresh()}
+
+}
+
+function deleteItem(id){
+
+if(!confirm('Kleidungsstück wirklich entfernen?'))return;
+
+wardrobe=wardrobe.filter(i=>i.id!==id);
+
+looks=looks.filter(l=>!l.items.includes(id));
+
+current=current.filter(i=>i!==id);
+
+persist();
+
+refresh();
+
+renderCurrent();
+
+}
+
+function pick(items){
+
+return items.length?items[Math.floor(Math.random()*items.length)]:null;
+
+}
+
+function generateLook(){
+
+if(!wardrobe.length){
+
+$('currentLook').innerHTML='<div class="card">Füge zuerst Kleidungsstücke zu deiner Garderobe hinzu.</div>';
+
+$('lookActions').classList.add('hidden');
+
+return;
+
+}
+
+current=[];
+
+const occasion=$('occasion').value;
+
+const dresses=wardrobe.filter(i=>i.category==='Kleid');
+
+const tops=wardrobe.filter(i=>i.category==='Oberteil');
+
+const bottoms=wardrobe.filter(i=>['Hose','Rock'].includes(i.category));
+
+const useDress=dresses.length&&(
+
+occasion==='Evening Elegance'||
+
+occasion==='Date Night'||
+
+!tops.length||
+
+!bottoms.length||
+
+Math.random()<0.25
+
+);
+
+const chosen=useDress?[pick(dresses)]:[pick(tops),pick(bottoms)];
+
+if(occasion==='Business Chic'){
+
+chosen.push(pick(wardrobe.filter(i=>i.category==='Blazer')));
+
+}else{
+
+chosen.push(pick(wardrobe.filter(i=>['Blazer','Mantel'].includes(i.category))));
+
+}
+
+['Schuhe','Tasche','Accessoire'].forEach(category=>{
+
+chosen.push(pick(wardrobe.filter(i=>i.category===category)));
+
+});
+
+current=chosen.filter(Boolean).map(i=>i.id);
+
+if(!current.length)current=[pick(wardrobe).id];
+
+renderCurrent();
+
+}
+
+function renderCurrent(){
+
+const items=current.map(id=>wardrobe.find(i=>i.id===id)).filter(Boolean);
+
+$('currentLook').innerHTML=items.length?
+
+'<div class="card"><small>'+esc($('occasion').value)+'</small><h2>Your Curated Look</h2><div class="grid">'+items.map(i=>itemCard(i)).join('')+'</div></div>':'';
+
+$('lookActions').classList.toggle('hidden',!items.length);
+
+}
+
+function saveLook(){
+
+if(!current.length)return;
+
+looks.push({id:uid(),occasion:$('occasion').value,items:[...current]});
+
+persist();
+
+refresh();
+
+alert('Look gespeichert ♡');
+
+}
+
+function wearLook(){
+
+current.forEach(id=>{
+
+const item=wardrobe.find(i=>i.id===id);
+
+if(item)item.wears++;
+
+});
+
+persist();
+
+refresh();
+
+renderCurrent();
+
+alert('Tragevorgänge aktualisiert.');
+
+}
+
+function renderSaved(){
+
+$('savedList').innerHTML=looks.length?looks.map(l=>{
+
+const items=l.items.map(id=>wardrobe.find(i=>i.id===id)).filter(Boolean);
+
+return '<div class="card"><h3>'+esc(l.occasion)+'</h3><div class="grid">'+items.map(i=>itemCard(i)).join('')+'</div><button class="danger full" onclick="deleteLook(\''+esc(l.id)+'\')">Look entfernen</button></div>';
+
+}).join(''):'<p class="muted">Hier erscheinen deine gespeicherten Lieblingslooks.</p>';
+
+}
+
+function deleteLook(id){
+
+looks=looks.filter(l=>l.id!==id);
+
+persist();
+
+refresh();
+
+}
+
+function addWish(){
+
+const name=$('wishName').value.trim();
+
+const price=Number($('wishPrice').value);
+
+const wears=Number($('wishWears').value);
+
+const target=Number($('wishTarget').value);
+
+if(!name||!$('wishPrice').value||price<0||wears<=0||target<=0){
+
+alert('Bitte alle benötigten Angaben korrekt eingeben.');
+
+return;
+
+}
+
+wishes.push({
+
+id:uid(),
+
+name:name,
+
+brand:$('wishBrand').value,
+
+price:price,
+
+wears:wears,
+
+target:target,
+
+versatile:$('versatile').value==='yes'
+
+});
+
+persist();
+
+['wishName','wishBrand','wishPrice','wishWears'].forEach(id=>$(id).value='');
+
+refresh();
+
+}
+
+function renderWishes(){
+
+$('wishList').innerHTML=wishes.map(w=>{
+
+const cpw=w.price/w.wears;
+
+const good=cpw<=w.target&&w.versatile;
+
+return '<div class="card"><small>'+esc(w.brand)+'</small><h2>'+esc(w.name)+'</h2>'+
+
+'<p>Kaufpreis: '+euro(w.price)+'</p>'+
+
+'<p>Erwarteter Cost per Wear: '+euro(cpw)+'</p>'+
+
+'<p>Break-even: '+Math.ceil(w.price/w.target)+' Tragevorgänge</p>'+
+
+'<hr><h3>'+(good?'Worth considering':'Think twice')+'</h3>'+
+
+'<p class="muted">'+(good?'Das Stück erfüllt deine Kosten- und Kombinationskriterien. Prüfe zusätzlich dein Budget und die Qualität.':'Prüfe, ob das Stück vielseitig genug ist und ausreichend häufig getragen wird.')+'</p>'+
+
+'<button class="danger full" onclick="deleteWish(\''+esc(w.id)+'\')">Entfernen</button></div>';
+
+}).join('');
+
+}
+
+function deleteWish(id){
+
+wishes=wishes.filter(w=>w.id!==id);
+
+persist();
+
+refresh();
+
+}
+
+function renderAnalytics(){
+
+const target=Math.max(0.01,Number($('target').value)||5);
+
+$('analyticsList').innerHTML=wardrobe.map(i=>{
+
+const required=Math.ceil(i.price/target);
+
+return '<div class="card"><h3>'+esc(i.name)+'</h3>'+
+
+'<p>Kaufpreis: '+euro(i.price)+'</p>'+
+
+'<p>Getragen: '+i.wears+' ×</p>'+
+
+'<p>Cost per Wear: '+(i.wears?euro(i.price/i.wears):'Noch offen')+'</p>'+
+
+'<p>Break-even: '+required+' Tragevorgänge</p>'+
+
+'<p class="muted">'+(i.wears>=required?'Ziel erreicht ✓':'Noch '+(required-i.wears)+' Tragevorgänge bis zum Ziel')+'</p></div>';
+
+}).join('')||'<p class="muted">Noch keine Daten vorhanden.</p>';
+
+}
+
+function refresh(){
+
+$('count').textContent=wardrobe.length;
+
+$('value').textContent=euro(wardrobe.reduce((s,i)=>s+i.price,0));
+
+$('lookCount').textContent=looks.length;
+
+const worn=wardrobe.filter(i=>i.wears>0);
+
+const totalWears=worn.reduce((s,i)=>s+i.wears,0);
+
+$('average').textContent=totalWears?euro(worn.reduce((s,i)=>s+i.price,0)/totalWears):'–';
+
+renderWardrobe();
+
+renderSaved();
+
+renderWishes();
+
+renderAnalytics();
+
+}
+
+function exportData(){
+
+const blob=new Blob([JSON.stringify({wardrobe,looks,wishes})],{type:'application/json'});
+
+const url=URL.createObjectURL(blob);
+
+const a=document.createElement('a');
+
+a.href=url;
+
+a.download='smart-wardrobe-backup.json';
+
+document.body.appendChild(a);
+
+a.click();
+
+a.remove();
+
+setTimeout(()=>URL.revokeObjectURL(url),1000);
+
+}
+
+async function importData(event){
+
+const file=event.target.files[0];
+
+if(!file)return;
+
+try{
+
+const data=JSON.parse(await file.text());
+
+const validId=id=>typeof id==='string'&&/^[a-z0-9]+$/.test(id);
+
+if(!Array.isArray(data.wardrobe)||!Array.isArray(data.looks)||!Array.isArray(data.wishes))throw Error();
+
+if(!data.wardrobe.every(i=>i&&validId(i.id)&&typeof i.name==='string'&&Number.isFinite(i.price)&&i.price>=0&&Number.isFinite(i.wears)&&i.wears>=0))throw Error();
+
+if(!data.looks.every(l=>l&&validId(l.id)&&Array.isArray(l.items)&&l.items.every(validId)))throw Error();
+
+if(!data.wishes.every(w=>w&&validId(w.id)&&Number.isFinite(w.price)&&w.price>=0&&Number.isFinite(w.wears)&&w.wears>0&&Number.isFinite(w.target)&&w.target>0))throw Error();
+
+if(!confirm('Vorhandene Daten durch dieses Backup ersetzen?'))return;
+
+wardrobe=data.wardrobe;
+
+looks=data.looks;
+
+wishes=data.wishes;
+
+current=[];
+
+if(persist()){refresh();renderCurrent();alert('Backup wiederhergestellt.')}
+
+}catch(e){alert('Ungültige Backup-Datei.')}
+
+event.target.value='';
+
+}
+
+let touchStart=0;
+
+$('currentLook').addEventListener('touchstart',e=>{
+
+touchStart=e.changedTouches[0].clientX;
+
+},{passive:true});
+
+$('currentLook').addEventListener('touchend',e=>{
+
+const distance=e.changedTouches[0].clientX-touchStart;
+
+if(distance>80)saveLook();
+
+if(distance< -80)generateLook();
+
+},{passive:true});
+
+refresh();
+
+</script>
+
+</body>
+
+</html>
